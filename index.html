@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>打工模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 顶部控制栏 -->
+        <div class="top-bar">
+            <h1>打工模拟器</h1>
+            <div class="controls">
+                <button id="toiletBtn" class="ctrl-btn toilet-btn">去厕所</button>
+                <button id="eatBtn" class="ctrl-btn eat-btn">去吃饭</button>
+                <button id="backBtn" class="ctrl-btn back-btn">返回工位</button>
+            </div>
+        </div>
+
+        <!-- 办公室场景 -->
+        <div class="scene-wrapper" id="sceneWrapper">
+            <!-- 毛玻璃背景层 -->
+            <div class="scene-bg" id="sceneBg"></div>
+
+            <!-- 场景图片 -->
+            <img id="sceneImg" class="scene-img" src="worker_awake.jpg" alt="办公室场景">
+
+            <!-- 透明点击区域：柚子叶 -->
+            <div class="click-zone pomelo-zone" onclick="leafClick(event)" title=""></div>
+
+            <!-- 透明点击区域：咸鱼 -->
+            <div class="click-zone fish-zone" onclick="fishClick(event)" title=""></div>
+
+            <!-- 透明点击区域：小人 -->
+            <div class="click-zone worker-zone" onclick="personClick()" title=""></div>
+
+            <!-- 台历倒计时覆盖 -->
+            <div class="calendar-overlay">
+                <div class="cal-header">距离下班</div>
+                <div class="cal-time" id="countdownDisplay">--:--:--</div>
+            </div>
+
+            <!-- 昏倒/毒死提示 -->
+            <div class="faint-layer hidden" id="faintLayer">
+                <div class="skull" id="faintSkull">💀</div>
+                <div class="faint-text" id="faintText">你的小人好像有点死了</div>
+            </div>
+        </div>
+
+        <!-- 底部状态栏 -->
+        <div class="bottom-status">
+            <div class="stat-box">
+                <span class="stat-icon">🐟</span>
+                <span class="stat-label">摸鱼</span>
+                <span class="stat-num" id="fishCount">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-icon">🍃</span>
+                <span class="stat-label">去晦气</span>
+                <span class="stat-num" id="leafCount">0</span>
+            </div>
+            <div class="stat-box" id="noFishBox">
+                <span class="stat-icon">⏱️</span>
+                <span class="stat-label" id="noFishLabel">你已经有0秒没有摸鱼了！</span>
+            </div>
+            <div class="stat-box faint-info hidden" id="faintInfo">
+                <span class="stat-icon">💀</span>
+                <span class="stat-label">苏醒还需</span>
+                <span class="stat-num" id="reviveNeed">晦气10/摸鱼10</span>
+            </div>
+            <div class="stat-box poison-info hidden" id="poisonInfo">
+                <span class="stat-icon">🤢</span>
+                <span class="stat-label">抢救还需去晦气</span>
+                <span class="stat-num" id="poisonNeed">5</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 气泡对话框 -->
+    <div class="speech-bubble hidden" id="speechBubble">
+        <div class="bubble-content" id="bubbleContent"></div>
+        <div class="bubble-tail"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
